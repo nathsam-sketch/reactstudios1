@@ -1,4 +1,3 @@
-
     const ip = context.ip || "Unavailable";
     const country = context.geo?.country?.code || "Unknown";
     const city = context.geo?.city || "Unknown";
