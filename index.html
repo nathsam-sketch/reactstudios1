@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Page not found</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; background: #fff; color: #202124;
+      font: 14px/1.5 Arial, Helvetica, sans-serif;
+    }
+    main { width: min(100%, 560px); }
+    h1 { margin: 0 0 14px; font-size: 28px; line-height: 1.25; font-weight: 500; }
+    p { margin: 0 0 12px; color: #5f6368; }
+    .notice {
+      margin-top: 28px; padding: 16px; border: 1px solid #dadce0;
+      border-radius: 8px; color: #3c4043; background: #f8f9fa;
+    }
+    .actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+    button {
+      border: 1px solid #dadce0; border-radius: 4px; padding: 9px 16px;
+      background: #fff; color: #1a73e8; cursor: pointer; font: inherit;
+    }
+    button.primary { background: #1a73e8; border-color: #1a73e8; color: white; }
+    button:focus-visible { outline: 3px solid #a8c7fa; outline-offset: 2px; }
+    #status { min-height: 1.5em; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404. That's an error.</h1>
+    <p>The requested URL was not found on this server.</p>
+    <p>That's all we know.</p>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <strong id="notice-title">Classroom demonstration</strong>
+      <p>
+        If you continue, the demo server will record your IP address,
+        approximate region, and browser information in its server logs.
+        This information is for the class demonstration.
+      </p>
+      <div class="actions">
+        <button class="primary" id="continue">Continue with demo</button>
+        <button id="leave">Leave page</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const status = document.getElementById("status");
+    document.getElementById("continue").addEventListener("click", () => {
+      // Consent is stored only in this browser for this demo.
+      document.cookie = "demo-consent=1; Path=/; SameSite=Lax; Max-Age=3600; Secure";
+      status.textContent = "Demo enabled. Reloading…";
+      location.reload();
+    });
+    document.getElementById("leave").addEventListener("click", () => {
+      document.cookie = "demo-consent=; Path=/; SameSite=Lax; Max-Age=0; Secure";
+      status.textContent = "No demo data will be recorded. You can close this tab.";
+    });
+  </script>
+</body>
+</html>
